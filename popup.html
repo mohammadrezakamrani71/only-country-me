@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Only Country Me</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div>
+        <h1>Only Country Me</h1>
+        <p class="subtitle">Fail-Closed Geo-IP Kill Switch</p>
+      </div>
+      <label class="switch" title="Enable/Disable Protection">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div id="statusBanner" class="banner banner-off">
+      <span id="statusTitle">Protection Disabled</span>
+      <small id="statusDesc">Browser traffic is unrestricted.</small>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <span class="label">Public IP</span>
+        <strong id="currentIp">—</strong>
+      </div>
+      <div class="info-box">
+        <span class="label">Detected Country</span>
+        <strong id="currentCountry">—</strong>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="countrySelect">Allowed Country</label>
+      <select id="countrySelect">
+        <option value="IT">Italy (IT)</option>
+        <option value="DE">Germany (DE)</option>
+        <option value="NL">Netherlands (NL)</option>
+        <option value="GB">United Kingdom (GB)</option>
+        <option value="FR">France (FR)</option>
+        <option value="CH">Switzerland (CH)</option>
+        <option value="AE">United Arab Emirates (AE)</option>
+        <option value="TR">Turkey (TR)</option>
+        <option value="FI">Finland (FI)</option>
+        <option value="SE">Sweden (SE)</option>
+        <option value="SG">Singapore (SG)</option>
+        <option value="US">United States (US)</option>
+        <option value="CUSTOM">Custom ISO Code...</option>
+      </select>
+    </div>
+
+    <div class="field hidden" id="customCountryWrap">
+      <label for="customCountryInput">2-Letter ISO Country Code</label>
+      <input type="text" id="customCountryInput" maxlength="2" placeholder="e.g. JP" />
+    </div>
+
+    <div class="actions">
+      <button id="checkNowBtn" type="button">Check IP Now</button>
+    </div>
+
+    <footer>
+      <span id="lastChecked">Last check: never</span>
+      <span class="webrtc-note">WebRTC leak guard: <strong id="webrtcState">OFF</strong></span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
