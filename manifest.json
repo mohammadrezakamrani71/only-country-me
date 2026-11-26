@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Only Country Me",
+  "version": "1.0.0",
+  "description": "Fail-closed Geo-IP Kill Switch for Chrome. Blocks browser traffic whenever your public IP leaves your selected country.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "alarms",
+    "privacy"
+  ],
+  "host_permissions": [
+    "https://api.country.is/*",
+    "https://get.geojs.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Only Country Me",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
